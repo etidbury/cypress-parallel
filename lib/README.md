@@ -87,7 +87,7 @@ npx cy:parallel -s cy:run -t 2 -d <your-cypress-specs-folder> -a '\"<your-cypres
 
 **NB**: `--threads 1` runs one Cypress process (no parallel split). This usually lowers CPU usage compared to multiple threads, but actual CPU usage still depends on your Cypress/browser workload.
 
-**NB**: If you use *cypress-cucumber-preprocesor*, please **disable** the *strictMode* to avoid possible errors:
+**NB**: If you use *cypress-cucumber-preprocessor*, please **disable** the *strictMode* to avoid possible errors:
 
 ```typescript
 "scripts" :{
