@@ -75,7 +75,7 @@ npx cy:parallel -s cy:run -t 2 -d <your-cypress-specs-folder> -a '\"<your-cypres
 | --version         |       | Show version number                |        |
 | --script          | -s    | Your npm Cypress command           | string |
 | --args            | -a    | Your npm Cypress command arguments | string |
-| --threads         | -t    | Number of threads                  | number |
+| --threads         | -t    | Number of threads (Cypress processes) | number |
 | --specsDir        | -d    | Cypress specs directory            | string |
 | --weightsJson     | -w    | Parallel weights json file         | string |
 | --reporter        | -r    | Reporter to pass to Cypress.       | string |
@@ -85,7 +85,9 @@ npx cy:parallel -s cy:run -t 2 -d <your-cypress-specs-folder> -a '\"<your-cypres
 | --verbose         | -v    | Some additional logging            | string |
 | --strictMode      | -m    | Add stricter checks after running the tests           | boolean |
 
-**NB**: If you use *cypress-cucumber-preprocesor*, please **disable** the *strictMode* to avoid possible errors:
+**NB**: `--threads 1` runs one Cypress process (no parallel split). This usually lowers CPU usage compared to multiple threads, but actual CPU usage still depends on your Cypress/browser workload.
+
+**NB**: If you use *cypress-cucumber-preprocessor*, please **disable** the *strictMode* to avoid possible errors:
 
 ```typescript
 "scripts" :{
